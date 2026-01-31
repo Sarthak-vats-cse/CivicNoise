@@ -1,4 +1,4 @@
-# NoiseIQ - Because Your Ears Deserve Better 🎧
+# CivicNoise
 
 A human-friendly web application for noise pollution monitoring and analysis.
 
