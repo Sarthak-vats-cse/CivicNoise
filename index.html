@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoiseIQ - Smart Intelligence for Urban Noise Pollution</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Container -->
+        <div id="auth-container" class="auth-container">
+            <!-- Login Page -->
+            <div id="login-page" class="auth-page active">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 class="logo">NoiseIQ</h1>
+                    </div>
+                    
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Sign In</button>
+                        
+                        <div class="divider">
+                            <span>or</span>
+                        </div>
+                        
+                        <button type="button" class="btn-google">
+                            <i class="fab fa-google"></i>
+                            Sign in with Google
+                        </button>
+                        
+                        <p class="auth-switch">
+                            Don't have an account? 
+                            <a href="#" id="show-signup">Create account</a>
+                        </p>
+                    </form>
+                    
+                    <div id="auth-message" class="auth-message"></div>
+                </div>
+            </div>
+            
+            <!-- Signup Page -->
+            <div id="signup-page" class="auth-page">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 class="logo">NoiseIQ</h1>
+                        <p class="tagline">Because your ears deserve better than honking traffic 🎧</p>
+                    </div>
+                    
+                    <form id="signup-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-confirm">Confirm Password</label>
+                            <input type="password" id="signup-confirm" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Create Account</button>
+                        
+                        <div class="divider">
+                            <span>or</span>
+                        </div>
+                        
+                        <button type="button" class="btn-google">
+                            <i class="fab fa-google"></i>
+                            Sign up with Google
+                        </button>
+                        
+                        <p class="auth-switch">
+                            Already have an account? 
+                            <a href="#" id="show-login">Sign in</a>
+                        </p>
+                    </form>
+                    
+                    <div id="auth-message-signup" class="auth-message"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main App Container -->
+        <div id="main-container" class="main-container">
+            <!-- Navigation -->
+            <nav class="sidebar">
+                <div class="nav-header">
+                    <h2 class="nav-logo">NoiseIQ</h2>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="#" data-page="home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" data-page="dashboard" class="nav-link"><i class="fas fa-chart-line"></i> Analysis</a></li>
+                    <li><a href="#" data-page="classification" class="nav-link"><i class="fas fa-microphone"></i> Classification</a></li>
+                    <li><a href="#" data-page="prediction" class="nav-link"><i class="fas fa-crystal-ball"></i> Prediction</a></li>
+                    <li><a href="#" data-page="health" class="nav-link"><i class="fas fa-heart"></i> Health Impact</a></li>
+                    <li><a href="#" data-page="recommendations" class="nav-link"><i class="fas fa-lightbulb"></i> Recommendations</a></li>
+                </ul>
+                
+                <div class="nav-footer">
+                    <a href="#" id="logout-btn" class="nav-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Home Page -->
+                <div id="home-page" class="page active">
+                    <header class="page-header">
+                        <h1 id="user-greeting">Hey there! 👋</h1>
+                        <p>Ready to tackle noise pollution like a pro? Let's dive into what's making your city so loud...</p>
+                    </header>
+                    
+                    <section class="project-overview">
+                        <div class="overview-card">
+                            <h2>What's the deal? 🤔</h2>
+                            <p>Okay, so here's the thing - cities are LOUD. Like, really loud. And it's not just annoying (though that construction at 6 AM definitely is). It's actually messing with our sleep, stress levels, and overall health. Most monitoring systems? They're stuck in the stone age.</p>
+                        </div>
+                        
+                        <div class="overview-card">
+                            <h2>How we're fixing it ✨</h2>
+                            <p>We built NoiseIQ to be the smart friend your city never knew it needed. Think of it as having a super-powered ear that not only hears everything but also figures out what's making all that racket and how to actually fix it. Pretty cool, right?</p>
+                        </div>
+                    </section>
+                    
+                    <section class="key-highlights">
+                        <h2>What makes us special? 🚀</h2>
+                        <div class="highlights-grid">
+                            <div class="highlight-card">
+                                <i class="fas fa-brain"></i>
+                                <h3>Smart Listening</h3>
+                                <p>Our AI doesn't just hear noise - it understands patterns, learns from data, and gets smarter over time</p>
+                            </div>
+                            <div class="highlight-card">
+                                <i class="fas fa-search-location"></i>
+                                <h3>Noise Detective</h3>
+                                <p>Was that a truck, a jackhammer, or just your neighbor's karaoke night? We'll tell you exactly what's making that sound</p>
+                            </div>
+                            <div class="highlight-card">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <h3>Future Vision</h3>
+                                <p>We can actually predict where things are gonna get noisy before they do. It's like having a crystal ball for your ears!</p>
+                            </div>
+                            <div class="highlight-card">
+                                <i class="fas fa-heart-pulse"></i>
+                                <h3>Health Check</h3>
+                                <p>Because we care about more than just decibels - we track how all that noise is actually affecting real people</p>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section class="summary-cards">
+                        <div class="cards-grid">
+                            <div class="summary-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-volume-up"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Average Noise Level</h3>
+                                    <p class="card-value">67.3 dB</p>
+                                    <p class="card-status moderate">Not terrible, but could be better</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Noisy Hotspots</h3>
+                                    <p class="card-value">12</p>
+                                    <p class="card-status danger">Yikes! Need some TLC</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Upcoming Trouble</h3>
+                                    <p class="card-value">3</p>
+                                    <p class="card-status safe">Expected this week</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="card-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Main Culprit</h3>
+                                    <p class="card-value">Traffic</p>
+                                    <p class="card-status">Pretty sure it's cars (72%)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Analysis Dashboard Page -->
+                <div id="dashboard-page" class="page">
+                    <header class="page-header">
+                        <h1>Let's dig into the data 📋</h1>
+                        <p>Time to see what's really going on with all that noise out there</p>
+                    </header>
+                    
+                    <div class="dashboard-grid">
+                        <div class="chart-container">
+                            <h3>Noise Levels Over Time</h3>
+                            <canvas id="timeChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Area-wise Noise Comparison</h3>
+                            <canvas id="areaChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container full-width">
+                            <h3>Noise Hotspots Heatmap</h3>
+                            <div id="heatmap" class="heatmap-placeholder">
+                                <p>Interactive heatmap showing noise intensity across different city zones</p>
+                                <div class="heatmap-legend">
+                                    <div class="legend-item"><span class="color-safe"></span> Safe (&lt;50 dB)</div>
+                                    <div class="legend-item"><span class="color-moderate"></span> Moderate (50-70 dB)</div>
+                                    <div class="legend-item"><span class="color-high"></span> High (70-85 dB)</div>
+                                    <div class="legend-item"><span class="color-danger"></span> Dangerous (&gt;85 dB)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Classification Page -->
+                <div id="classification-page" class="page">
+                    <header class="page-header">
+                        <h1>What's making all that racket? 🔍</h1>
+                        <p>Upload a sound and we'll tell you exactly what's causing the chaos</p>
+                    </header>
+                    
+                    <div class="classification-container">
+                        <div class="upload-section">
+                            <div class="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Upload Audio Sample</h3>
+                                <p>Drop your audio file here or click to browse</p>
+                                <input type="file" id="audio-upload" accept="audio/*" hidden>
+                                <button id="upload-btn" class="btn-primary">Choose File</button>
+                            </div>
+                        </div>
+                        
+                        <div class="classification-results">
+                            <div class="result-card">
+                                <h3>Predicted Noise Type</h3>
+                                <div class="noise-type">
+                                    <i class="fas fa-car"></i>
+                                    <span>Traffic Noise</span>
+                                </div>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h3>Confidence Score</h3>
+                                <div class="confidence-meter">
+                                    <div class="confidence-bar">
+                                        <div class="confidence-fill" style="width: 89%"></div>
+                                    </div>
+                                    <span class="confidence-value">89%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="result-card full-width">
+                                <h3>Source Breakdown</h3>
+                                <div class="source-breakdown">
+                                    <div class="source-item">
+                                        <span class="source-label">Vehicle Traffic</span>
+                                        <div class="source-bar">
+                                            <div class="source-fill" style="width: 89%"></div>
+                                        </div>
+                                        <span class="source-percent">89%</span>
+                                    </div>
+                                    <div class="source-item">
+                                        <span class="source-label">Construction</span>
+                                        <div class="source-bar">
+                                            <div class="source-fill" style="width: 7%"></div>
+                                        </div>
+                                        <span class="source-percent">7%</span>
+                                    </div>
+                                    <div class="source-item">
+                                        <span class="source-label">Ambient/Other</span>
+                                        <div class="source-bar">
+                                            <div class="source-fill" style="width: 4%"></div>
+                                        </div>
+                                        <span class="source-percent">4%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Prediction Page -->
+                <div id="prediction-page" class="page">
+                    <header class="page-header">
+                        <h1>Crystal ball time 🔮</h1>
+                        <p>Tell us a bit about your area and we'll predict how noisy it's gonna get</p>
+                    </header>
+                    
+                    <div class="prediction-container">
+                        <div class="prediction-form">
+                            <h3>Prediction Parameters</h3>
+                            <form id="prediction-form">
+                                <div class="form-group">
+                                    <label for="area-type">Area Type</label>
+                                    <select id="area-type" required>
+                                        <option value="">Select Area Type</option>
+                                        <option value="residential">Residential</option>
+                                        <option value="commercial">Commercial</option>
+                                        <option value="industrial">Industrial</option>
+                                        <option value="mixed">Mixed Use</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="time-of-day">Time of Day</label>
+                                    <select id="time-of-day" required>
+                                        <option value="">Select Time</option>
+                                        <option value="morning">Morning (6-12)</option>
+                                        <option value="afternoon">Afternoon (12-18)</option>
+                                        <option value="evening">Evening (18-22)</option>
+                                        <option value="night">Night (22-6)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="previous-noise">Previous Noise Level (dB)</label>
+                                    <input type="number" id="previous-noise" min="30" max="120" placeholder="e.g., 65">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="weather">Weather Condition</label>
+                                    <select id="weather">
+                                        <option value="">Select Weather</option>
+                                        <option value="clear">Clear</option>
+                                        <option value="cloudy">Cloudy</option>
+                                        <option value="rainy">Rainy</option>
+                                        <option value="windy">Windy</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">Predict Noise Level</button>
+                            </form>
+                        </div>
+                        
+                        <div class="prediction-results">
+                            <div class="prediction-card">
+                                <h3>Predicted Noise Level</h3>
+                                <div class="prediction-value">
+                                    <span class="predicted-db">72.5</span>
+                                    <span class="db-unit">dB</span>
+                                </div>
+                                <div class="risk-indicator high">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>High Risk</span>
+                                </div>
+                            </div>
+                            
+                            <div class="prediction-details">
+                                <h3>Prediction Accuracy</h3>
+                                <div class="accuracy-meter">
+                                    <div class="accuracy-bar">
+                                        <div class="accuracy-fill" style="width: 94%"></div>
+                                    </div>
+                                    <span class="accuracy-value">94%</span>
+                                </div>
+                                
+                                <div class="factors">
+                                    <h4>Contributing Factors</h4>
+                                    <ul>
+                                        <li><strong>Traffic Volume:</strong> High impact (+15 dB)</li>
+                                        <li><strong>Area Type:</strong> Commercial zone (+8 dB)</li>
+                                        <li><strong>Time of Day:</strong> Peak hours (+12 dB)</li>
+                                        <li><strong>Weather:</strong> Clear conditions (+2 dB)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Impact Page -->
+                <div id="health-page" class="page">
+                    <header class="page-header">
+                        <h1>Health Impact & Insights</h1>
+                        <p>Understanding the correlation between noise pollution and public health</p>
+                    </header>
+                    
+                    <div class="health-container">
+                        <div class="health-overview">
+                            <div class="health-stat">
+                                <i class="fas fa-bed"></i>
+                                <h3>Sleep Disruption</h3>
+                                <p class="stat-value">23%</p>
+                                <p class="stat-desc">Population affected by noise-induced sleep issues</p>
+                            </div>
+                            
+                            <div class="health-stat">
+                                <i class="fas fa-brain"></i>
+                                <h3>Stress Levels</h3>
+                                <p class="stat-value">+31%</p>
+                                <p class="stat-desc">Increase in stress markers in high-noise areas</p>
+                            </div>
+                            
+                            <div class="health-stat">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>Cardiovascular Risk</h3>
+                                <p class="stat-value">+18%</p>
+                                <p class="stat-desc">Elevated risk in areas exceeding 70 dB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="health-charts">
+                            <div class="chart-container">
+                                <h3>Noise vs Sleep Quality Correlation</h3>
+                                <canvas id="sleepChart"></canvas>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h3>Stress Indicators by Noise Level</h3>
+                                <canvas id="stressChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="health-insights">
+                            <h3>Key Health Insights</h3>
+                            <div class="insight-cards">
+                                <div class="insight-card">
+                                    <h4>Critical Threshold</h4>
+                                    <p>Noise levels above 70 dB consistently show significant health impacts, with cardiovascular and sleep effects becoming pronounced.</p>
+                                </div>
+                                
+                                <div class="insight-card">
+                                    <h4>Vulnerable Populations</h4>
+                                    <p>Children and elderly residents in high-noise areas show 40% higher rates of stress-related health issues compared to quiet zones.</p>
+                                </div>
+                                
+                                <div class="insight-card">
+                                    <h4>Recovery Potential</h4>
+                                    <p>Areas that reduced noise levels by 10+ dB showed measurable health improvements within 6 months of implementation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations Page -->
+                <div id="recommendations-page" class="page">
+                    <header class="page-header">
+                        <h1>Mitigation Recommendations</h1>
+                        <p>AI-generated actionable strategies to reduce noise pollution</p>
+                    </header>
+                    
+                    <div class="recommendations-container">
+                        <div class="priority-recommendations">
+                            <h3>High Priority Actions</h3>
+                            <div class="recommendation-list">
+                                <div class="recommendation-item urgent">
+                                    <div class="rec-header">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <h4>Traffic Flow Optimization - Downtown District</h4>
+                                        <span class="priority-badge urgent">Urgent</span>
+                                    </div>
+                                    <p>Implement dynamic traffic signal timing and alternate routing to reduce congestion-related noise by an estimated 12-15 dB during peak hours.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: High</span>
+                                        <span class="cost">Cost: Medium</span>
+                                        <span class="timeline">Timeline: 2-3 months</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item high">
+                                    <div class="rec-header">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <h4>Sound Barriers - Highway Sections</h4>
+                                        <span class="priority-badge high">High</span>
+                                    </div>
+                                    <p>Install acoustic barriers along identified highway segments near residential areas to achieve 8-10 dB noise reduction for 2,400 residents.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: High</span>
+                                        <span class="cost">Cost: High</span>
+                                        <span class="timeline">Timeline: 6-8 months</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="medium-priority">
+                            <h3>Medium Priority Actions</h3>
+                            <div class="recommendation-list">
+                                <div class="recommendation-item medium">
+                                    <div class="rec-header">
+                                        <i class="fas fa-leaf"></i>
+                                        <h4>Green Belt Expansion</h4>
+                                        <span class="priority-badge medium">Medium</span>
+                                    </div>
+                                    <p>Plant strategic vegetation barriers in identified zones to provide natural noise absorption and air quality benefits.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: Medium</span>
+                                        <span class="cost">Cost: Low</span>
+                                        <span class="timeline">Timeline: 4-6 months</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item medium">
+                                    <div class="rec-header">
+                                        <i class="fas fa-tools"></i>
+                                        <h4>Construction Time Restrictions</h4>
+                                        <span class="priority-badge medium">Medium</span>
+                                    </div>
+                                    <p>Enforce stricter construction hour limitations in residential areas and implement noise monitoring requirements for permits.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: Medium</span>
+                                        <span class="cost">Cost: Low</span>
+                                        <span class="timeline">Timeline: 1-2 months</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="long-term">
+                            <h3>Long-term Strategies</h3>
+                            <div class="recommendation-list">
+                                <div class="recommendation-item low">
+                                    <div class="rec-header">
+                                        <i class="fas fa-bus"></i>
+                                        <h4>Public Transport Enhancement</h4>
+                                        <span class="priority-badge low">Long-term</span>
+                                    </div>
+                                    <p>Expand electric bus network and improve metro connectivity to reduce private vehicle dependency in high-noise corridors.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: Very High</span>
+                                        <span class="cost">Cost: Very High</span>
+                                        <span class="timeline">Timeline: 2-3 years</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item low">
+                                    <div class="rec-header">
+                                        <i class="fas fa-city"></i>
+                                        <h4>Urban Planning Integration</h4>
+                                        <span class="priority-badge low">Long-term</span>
+                                    </div>
+                                    <p>Integrate noise impact assessments into city planning processes and establish quiet zones in new developments.</p>
+                                    <div class="rec-details">
+                                        <span class="impact">Impact: Very High</span>
+                                        <span class="cost">Cost: Medium</span>
+                                        <span class="timeline">Timeline: 1-2 years</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
